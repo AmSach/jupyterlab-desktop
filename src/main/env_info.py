@@ -17,7 +17,7 @@ for requirement in requirements:
   try:
     module = importlib.import_module(requirement)
     versions[requirement] = module.__version__
-  except:
+  except Exception:
     versions[requirement] = 'NOT-FOUND'
 
 if (getattr(sys, "base_prefix", None) or getattr(sys, "real_prefix", None) or sys.prefix) != sys.prefix:
@@ -34,7 +34,7 @@ try:
   import jupyter_client
   mkm = jupyter_client.multikernelmanager.MultiKernelManager()
   default_kernel = mkm.default_kernel_name
-except:
+except Exception:
   pass
 
 print(json.dumps({"type" : env_type, "name": env_name, "versions" : versions, "defaultKernel": default_kernel}))
